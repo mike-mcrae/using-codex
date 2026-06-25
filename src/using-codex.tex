@@ -1,0 +1,620 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tcolorbox}
+\usepackage{fvextra}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black,
+  citecolor=blue!55!black
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Using Codex}
+\rhead{\thepage}
+\setlength{\headheight}{14pt}
+
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.75em}{}
+
+\DefineVerbatimEnvironment{terminalbox}{Verbatim}{
+  fontsize=\small,
+  frame=single,
+  framesep=2mm,
+  rulecolor=\color{black!65},
+  formatcom=\color{green!35!black},
+  breaklines=true,
+  breakanywhere=true
+}
+
+\newtcolorbox{notebox}{
+  colback=blue!4,
+  colframe=blue!40!black,
+  arc=2mm,
+  boxrule=0.4pt
+}
+
+\newtcolorbox{warningbox}{
+  colback=orange!8,
+  colframe=orange!70!black,
+  arc=2mm,
+  boxrule=0.4pt
+}
+
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\textbf{Using Codex to Start a New App Project}\\
+\large A beginner guide for Codex app, Codex terminal, GitHub, and \code{new\_app}}
+\author{Prepared for users of \code{codex-app-workflow}}
+\date{June 25, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{notebox}
+This guide is written for someone who has never used Codex, may never have used Terminal or PowerShell, and may or may not have a GitHub account. It shows two paths:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Codex app}: a desktop interface for working with projects visually.
+  \item \textbf{Codex terminal}: the command-line interface needed for the \code{new\_app} workflow.
+\end{itemize}
+\end{notebox}
+
+\tableofcontents
+\newpage
+
+\section{What You Are Setting Up}
+
+You will set up a repeatable app-project workflow based on this public template:
+
+\begin{center}
+\url{https://github.com/mike-mcrae/codex-app-workflow}
+\end{center}
+
+After setup, you can type:
+
+\begin{terminalbox}
+new_app
+\end{terminalbox}
+
+The command asks questions about the app, optionally imports an existing Markdown instructions file, creates a new app folder, initializes Git, and can create a GitHub repository if your GitHub account is connected.
+
+\subsection{What Codex Is}
+
+Codex CLI is OpenAI's coding agent that runs locally from your terminal. OpenAI's documentation describes it as able to read, change, and run code on your machine in the selected directory.\footnote{OpenAI Codex manual, Codex CLI section: \url{https://developers.openai.com/codex/cli}.} Codex also has a desktop app experience for users who prefer a graphical interface.\footnote{OpenAI Codex manual, Codex app section: \url{https://chatgpt.com/codex/}.}
+
+\section{Decide Which Path You Want}
+
+\begin{longtable}{p{0.27\linewidth}p{0.32\linewidth}p{0.32\linewidth}}
+\toprule
+\textbf{Question} & \textbf{Choose Codex app if...} & \textbf{Choose Codex terminal if...} \\
+\midrule
+How do you prefer to work? & You want a desktop window and visual project interface. & You are comfortable copying commands into Terminal or PowerShell. \\
+Do you need \code{new\_app}? & You can open the generated app after it exists. & Yes. \code{new\_app} is a terminal command. \\
+Do you want automation? & Some automation is available through the app. & Best option for scripted project creation and GitHub setup. \\
+Beginner recommendation & Install the app too. It is easier to inspect projects visually. & Still set up the terminal path, because this guide's app starter command uses it. \\
+\bottomrule
+\end{longtable}
+
+\section{Basic Terminal Skills}
+
+On macOS, open \textbf{Terminal}. Press Command-Space, type ``Terminal'', and press Enter.
+
+On Windows, open \textbf{PowerShell}. Press the Windows key, type ``PowerShell'', and press Enter.
+
+\subsection{Commands You Need}
+
+\begin{longtable}{p{0.22\linewidth}p{0.34\linewidth}p{0.34\linewidth}}
+\toprule
+\textbf{Task} & \textbf{macOS/Linux} & \textbf{Windows PowerShell} \\
+\midrule
+Show current folder & \code{pwd} & \code{pwd} \\
+List files & \code{ls} & \code{dir} \\
+Move into a folder & \code{cd folder-name} & \code{cd folder-name} \\
+Move up one folder & \code{cd ..} & \code{cd ..} \\
+Stop a running command & Ctrl-C & Ctrl-C \\
+Paste & Command-V & Ctrl-V or right-click \\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+Terminal commands are literal. Type or paste them exactly. If a command includes quotation marks, keep the quotation marks. If a command starts with \code{\$} or \code{PS>}, do not type those prompt symbols.
+\end{warningbox}
+
+\section{Create a GitHub Account, If Needed}
+
+You do \textbf{not} need a GitHub account just to download the public workflow template. You \textbf{do} need a GitHub account if you want \code{new\_app} to create and push a new repository for each app project.
+
+\subsection{Create the Account}
+
+\begin{enumerate}[leftmargin=*]
+  \item Go to \url{https://github.com/}.
+  \item Click \textbf{Sign up}.
+  \item Follow the prompts.
+  \item Verify your email address.
+\end{enumerate}
+
+GitHub's own account setup guide says to navigate to GitHub, click Sign up, follow the prompts, and verify your email address.\footnote{GitHub Docs, ``Creating an account on GitHub'': \url{https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github}.}
+
+\section{Install Required Tools}
+
+\subsection{Install Git}
+
+Git lets your computer download repositories and track changes.
+
+\textbf{macOS:} First try:
+\begin{terminalbox}
+git --version
+\end{terminalbox}
+
+If macOS asks to install command line developer tools, accept. If you use Homebrew, you can also run:
+\begin{terminalbox}
+brew install git
+\end{terminalbox}
+
+\textbf{Windows:} Install Git from \url{https://git-scm.com/download/win}, or install it with:
+\begin{terminalbox}
+winget install --id Git.Git
+\end{terminalbox}
+
+\subsection{Install GitHub CLI}
+
+GitHub CLI is called \code{gh}. It lets \code{new\_app} create GitHub repositories automatically.
+
+\textbf{macOS with Homebrew:}
+\begin{terminalbox}
+brew install gh
+\end{terminalbox}
+
+\textbf{Windows PowerShell:}
+\begin{terminalbox}
+winget install --id GitHub.cli
+\end{terminalbox}
+
+Then sign in:
+\begin{terminalbox}
+gh auth login
+\end{terminalbox}
+
+Follow the prompts. Choose GitHub.com, HTTPS or SSH as you prefer, then complete the browser sign-in. GitHub's docs describe GitHub CLI and repository workflows as part of the normal GitHub setup process.\footnote{GitHub Docs, ``Set up Git'': \url{https://docs.github.com/en/get-started/git-basics/set-up-git}.}
+
+\begin{notebox}
+If you do not want to use GitHub yet, skip \code{gh auth login}. Later, start projects with \code{new\_app --no-create-github-repo}.
+\end{notebox}
+
+\subsection{Install Codex Terminal}
+
+OpenAI's public Codex repository lists these current install options for Codex CLI.\footnote{OpenAI Codex repository quickstart: \url{https://github.com/openai/codex}.}
+
+\textbf{macOS or Linux recommended installer:}
+\begin{terminalbox}
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+\end{terminalbox}
+
+\textbf{Windows PowerShell recommended installer:}
+\begin{terminalbox}
+powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+\end{terminalbox}
+
+\textbf{Alternative with npm:}
+\begin{terminalbox}
+npm install -g @openai/codex
+\end{terminalbox}
+
+\textbf{Alternative on macOS with Homebrew:}
+\begin{terminalbox}
+brew install --cask codex
+\end{terminalbox}
+
+Check the install:
+\begin{terminalbox}
+codex --version
+\end{terminalbox}
+
+\subsection{Sign In to Codex Terminal}
+
+Run:
+\begin{terminalbox}
+codex login
+\end{terminalbox}
+
+Choose \textbf{Sign in with ChatGPT} if you have a ChatGPT plan. OpenAI documents that Codex CLI supports signing in with ChatGPT or with an API key, and that ChatGPT sign-in is the default path when no valid session exists.\footnote{OpenAI Codex manual, authentication section: \url{https://developers.openai.com/codex/auth}.}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{../assets/terminal-codex-login.png}
+  \caption{Typical Codex terminal login flow.}
+\end{figure}
+
+\subsection{Install Codex App}
+
+The Codex app is useful if you want a visual desktop interface.
+
+\textbf{Option A: from the web}
+\begin{enumerate}[leftmargin=*]
+  \item Go to \url{https://chatgpt.com/codex/}.
+  \item Download the Codex app for your operating system.
+  \item Open the app.
+  \item Sign in with ChatGPT or an OpenAI API key.
+\end{enumerate}
+
+\textbf{Option B: from terminal after Codex CLI is installed}
+\begin{terminalbox}
+codex app
+\end{terminalbox}
+
+OpenAI's manual says \code{codex app} opens an installed Codex Desktop app or starts the installer when the app is missing.\footnote{OpenAI Codex manual, CLI command reference: \url{https://developers.openai.com/codex/cli/reference}.}
+
+\section{Download the App Workflow Repository}
+
+\subsection{Create a Place for GitHub Projects}
+
+Use one consistent folder. This guide uses \code{Documents/GitHub}.
+
+\textbf{macOS/Linux:}
+\begin{terminalbox}
+mkdir -p ~/Documents/GitHub
+cd ~/Documents/GitHub
+\end{terminalbox}
+
+\textbf{Windows PowerShell:}
+\begin{terminalbox}
+mkdir $HOME\Documents\GitHub
+cd $HOME\Documents\GitHub
+\end{terminalbox}
+
+\subsection{Clone the Repository}
+
+Cloning means downloading a GitHub repository to your computer.
+
+\begin{terminalbox}
+git clone https://github.com/mike-mcrae/codex-app-workflow.git
+cd codex-app-workflow
+\end{terminalbox}
+
+GitHub's cloning guide describes the same idea: open a repository, click Code, copy the repository URL, then clone it locally.\footnote{GitHub Docs, ``Cloning a repository'': \url{https://docs.github.com/articles/cloning-a-repository}.}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{../assets/terminal-clone.png}
+  \caption{Downloading the workflow template into \code{Documents/GitHub}.}
+\end{figure}
+
+\subsection{Validate the Download}
+
+\begin{terminalbox}
+./.workflow/scripts/validate_setup.sh
+\end{terminalbox}
+
+On Windows PowerShell, use:
+\begin{terminalbox}
+python .workflow\scripts\cleanup_structure.py check
+\end{terminalbox}
+
+\section{Make the Terminal Recognize \code{new\_app}}
+
+\subsection{macOS or Linux}
+
+Run:
+\begin{terminalbox}
+mkdir -p ~/.local/bin
+ln -sf ~/Documents/GitHub/codex-app-workflow/.workflow/scripts/new_app.py ~/.local/bin/new_app
+chmod +x ~/Documents/GitHub/codex-app-workflow/.workflow/scripts/new_app.py
+\end{terminalbox}
+
+Now make sure \code{~/.local/bin} is on your PATH.
+
+If you use macOS default zsh:
+\begin{terminalbox}
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+\end{terminalbox}
+
+If you use bash:
+\begin{terminalbox}
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+\end{terminalbox}
+
+Test it:
+\begin{terminalbox}
+new_app --help
+\end{terminalbox}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{../assets/terminal-path.png}
+  \caption{Adding the \code{new\_app} command to your terminal PATH.}
+\end{figure}
+
+\subsection{Windows PowerShell}
+
+PowerShell does not use the same symlink pattern. The simplest beginner setup is to add a function to your PowerShell profile.
+
+Open your profile:
+\begin{terminalbox}
+notepad $PROFILE
+\end{terminalbox}
+
+If Notepad asks whether to create the file, click Yes. Add this line, changing the path if you stored the repository somewhere else:
+\begin{terminalbox}
+function new_app { python "$HOME\Documents\GitHub\codex-app-workflow\.workflow\scripts\new_app.py" @args }
+\end{terminalbox}
+
+Save the file, close PowerShell, open PowerShell again, and test:
+\begin{terminalbox}
+new_app --help
+\end{terminalbox}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{../assets/terminal-windows.png}
+  \caption{PowerShell setup for the \code{new\_app} command.}
+\end{figure}
+
+\section{Start Your First App Project}
+
+\subsection{Prepare Optional Markdown Instructions}
+
+If you already have instructions for the app, put them in a Markdown file. For example:
+
+\begin{terminalbox}
+~/Desktop/app-brief.md
+\end{terminalbox}
+
+The file can contain:
+\begin{itemize}[leftmargin=*]
+  \item what the app should do
+  \item who will use it
+  \item required pages or screens
+  \item preferred stack
+  \item examples or references
+  \item non-negotiable constraints
+\end{itemize}
+
+\subsection{If You Have GitHub Set Up}
+
+Run:
+\begin{terminalbox}
+cd ~/Documents/GitHub
+new_app
+\end{terminalbox}
+
+Answer the questions. If you provide a Markdown instructions path, \code{new\_app} copies it into the generated app as:
+
+\begin{terminalbox}
+docs/product-instructions.md
+\end{terminalbox}
+
+By default, \code{new\_app} will try to create a GitHub repository using \code{gh}. If you want the new app repository to be public, run:
+
+\begin{terminalbox}
+new_app --github-visibility public
+\end{terminalbox}
+
+If you want it private, just run:
+
+\begin{terminalbox}
+new_app
+\end{terminalbox}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{../assets/terminal-new-app.png}
+  \caption{Example first run of \code{new\_app}.}
+\end{figure}
+
+\subsection{If You Do Not Have GitHub Yet}
+
+Run local-only mode:
+
+\begin{terminalbox}
+cd ~/Documents/GitHub
+new_app --no-create-github-repo
+\end{terminalbox}
+
+This still creates the app folder on your computer and initializes local Git. It just does not push anything to GitHub.
+
+\subsection{If You Do Not Want Codex to Launch Immediately}
+
+Run:
+
+\begin{terminalbox}
+new_app --no-launch
+\end{terminalbox}
+
+You can start Codex later from inside the new app folder.
+
+\section{Use Codex Terminal Inside the New App}
+
+After \code{new\_app} finishes, move into the generated app folder:
+
+\begin{terminalbox}
+cd ~/Documents/GitHub/my_first_app
+\end{terminalbox}
+
+Start Codex through the project launcher:
+
+\begin{terminalbox}
+./.workflow/scripts/start_codex_session.sh
+\end{terminalbox}
+
+If that is too much to remember, you can also run Codex directly:
+
+\begin{terminalbox}
+codex
+\end{terminalbox}
+
+In Codex, start with a clear request:
+
+\begin{terminalbox}
+Read this repository and the workflow files. Then help me plan the first version of the app.
+\end{terminalbox}
+
+\section{Use Codex App With the New App}
+
+Open the Codex app. Then open the folder for your new app project:
+
+\begin{terminalbox}
+~/Documents/GitHub/my_first_app
+\end{terminalbox}
+
+Ask Codex app to read the project:
+
+\begin{terminalbox}
+Please read README.md, STARTER_PROMPT.md, notes/project-brief.md, docs/product-instructions.md if it exists, and the .workflow files. Then help me plan the first implementation step.
+\end{terminalbox}
+
+\begin{notebox}
+The Codex app and Codex terminal use the same underlying project files. You can create the project with \code{new\_app} in Terminal, then work on it visually in the Codex app.
+\end{notebox}
+
+\section{Recommended First App Workflow}
+
+\begin{enumerate}[leftmargin=*]
+  \item Write a short Markdown app brief.
+  \item Run \code{new\_app}.
+  \item Import the Markdown file when asked.
+  \item Let Codex read the generated project.
+  \item Ask Codex for a plan before coding.
+  \item Ask Codex to build only the first useful workflow.
+  \item Ask Codex to run tests or a local build.
+  \item Review the result.
+  \item Commit and push the work when ready.
+\end{enumerate}
+
+\section{Common Problems}
+
+\subsection{\code{new\_app}: command not found}
+
+Your PATH does not include the folder containing \code{new\_app}. Repeat Section 8 for your operating system, then close and reopen Terminal or PowerShell.
+
+\subsection{\code{gh auth login} fails}
+
+Open \url{https://github.com/} in your browser and confirm you can sign in. Then run:
+
+\begin{terminalbox}
+gh auth status
+gh auth login
+\end{terminalbox}
+
+\subsection{\code{new\_app} says GitHub CLI is required}
+
+Either install and sign in to GitHub CLI:
+
+\begin{terminalbox}
+gh auth login
+\end{terminalbox}
+
+or run local-only mode:
+
+\begin{terminalbox}
+new_app --no-create-github-repo
+\end{terminalbox}
+
+\subsection{Codex login opens a browser but does not finish}
+
+Try:
+
+\begin{terminalbox}
+codex login --device-auth
+\end{terminalbox}
+
+OpenAI documents device-code login for remote or browser callback problems.\footnote{OpenAI Codex manual, headless login section: \url{https://developers.openai.com/codex/auth}.}
+
+\subsection{The wrong folder opens}
+
+Run:
+
+\begin{terminalbox}
+pwd
+\end{terminalbox}
+
+Move to the app folder:
+
+\begin{terminalbox}
+cd ~/Documents/GitHub/my_first_app
+\end{terminalbox}
+
+\section{Safety Rules}
+
+\begin{itemize}[leftmargin=*]
+  \item Do not paste passwords, API keys, or private tokens into Codex.
+  \item Do not commit \code{.env} files.
+  \item Read Codex's proposed changes before pushing to GitHub.
+  \item Keep app instructions in Markdown so they can be imported and reviewed.
+  \item Use \code{new\_app --no-create-github-repo} if you are not ready to publish or push anything.
+\end{itemize}
+
+\section{Quick Reference}
+
+\subsection{One-Time Setup on macOS/Linux}
+
+\begin{terminalbox}
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+codex login
+mkdir -p ~/Documents/GitHub
+cd ~/Documents/GitHub
+git clone https://github.com/mike-mcrae/codex-app-workflow.git
+mkdir -p ~/.local/bin
+ln -sf ~/Documents/GitHub/codex-app-workflow/.workflow/scripts/new_app.py ~/.local/bin/new_app
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+new_app --help
+\end{terminalbox}
+
+\subsection{Create an App With GitHub}
+
+\begin{terminalbox}
+gh auth login
+cd ~/Documents/GitHub
+new_app
+\end{terminalbox}
+
+\subsection{Create an App Without GitHub}
+
+\begin{terminalbox}
+cd ~/Documents/GitHub
+new_app --no-create-github-repo
+\end{terminalbox}
+
+\subsection{Open the App in Codex Terminal}
+
+\begin{terminalbox}
+cd ~/Documents/GitHub/my_first_app
+codex
+\end{terminalbox}
+
+\subsection{Open the App in Codex App}
+
+\begin{terminalbox}
+codex app ~/Documents/GitHub/my_first_app
+\end{terminalbox}
+
+\section{Source Notes}
+
+This guide was prepared using current public documentation available on June 25, 2026:
+
+\begin{itemize}[leftmargin=*]
+  \item OpenAI Codex manual: \url{https://developers.openai.com/codex/}
+  \item OpenAI Codex CLI repository: \url{https://github.com/openai/codex}
+  \item GitHub account setup: \url{https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github}
+  \item GitHub Git setup: \url{https://docs.github.com/en/get-started/git-basics/set-up-git}
+  \item GitHub cloning guide: \url{https://docs.github.com/articles/cloning-a-repository}
+  \item Codex app workflow template: \url{https://github.com/mike-mcrae/codex-app-workflow}
+\end{itemize}
+
+\end{document}
